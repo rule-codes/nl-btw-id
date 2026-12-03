@@ -1,0 +1,11 @@
+# .github/metadata.yaml
+description: "Swift implementation of the Dutch VAT identification number (btw-identificatienummer)."
+topics:
+  - standards
+  - netherlands
+  - btw
+  - vat-identification-number
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
