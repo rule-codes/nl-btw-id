@@ -20,7 +20,7 @@ extension NL.BTW.ID {
             throw .invalidChecksum
         }
         let value = String(text)
-        guard Check.Digit.Eleven.isSatisfied(by: fiscal) || ISO.`7064`.MOD_97_10.isValid(value) else {
+        guard CheckDigit.Eleven.isSatisfied(by: fiscal) || ISO.`7064`.MOD_97_10.isValid(value) else {
             throw .invalidChecksum
         }
         self.value = value
