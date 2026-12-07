@@ -16,7 +16,6 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/nl", branch: "main"),
-        .package(url: "https://github.com/rule-codes/check-digit", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-7064", branch: "main"),
     ],
     targets: [
@@ -24,7 +23,6 @@ let package = Package(
             name: "NL BTW ID",
             dependencies: [
                 .product(name: "NL", package: "nl"),
-                .product(name: "Check Digit", package: "check-digit"),
                 .product(name: "ISO 7064", package: "iso-7064"),
             ]
         ),

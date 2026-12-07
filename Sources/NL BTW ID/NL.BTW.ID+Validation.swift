@@ -1,4 +1,3 @@
-internal import Check_Digit
 internal import ISO_7064
 
 extension NL.BTW.ID {
@@ -20,7 +19,7 @@ extension NL.BTW.ID {
             throw .invalidChecksum
         }
         let value = String(text)
-        guard CheckDigit.Eleven.isSatisfied(by: fiscal) || ISO.`7064`.MOD_97_10.isValid(value) else {
+        guard NL.BTW.ID.Eleven.isSatisfied(by: fiscal) || ISO.`7064`.MOD_97_10.isValid(value) else {
             throw .invalidChecksum
         }
         self.value = value
