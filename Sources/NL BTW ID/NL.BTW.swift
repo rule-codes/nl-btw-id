@@ -1,3 +1,3 @@
 extension NL {
-    public enum BTW {}
+    @frozen public enum BTW {}
 }
