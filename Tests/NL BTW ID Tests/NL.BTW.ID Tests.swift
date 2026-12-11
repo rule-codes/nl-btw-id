@@ -22,6 +22,12 @@ extension `NL.BTW.ID Tests`.Test.Unit {
         #expect(try NL.BTW.ID(text).value == text)
     }
 
+    @Test(arguments: 0...99)
+    func `under the eleven test the last two digits are not checked`(suffix: Int) throws {
+        let text = "NL123456782B" + (suffix < 10 ? "0" : "") + String(suffix)
+        #expect(try NL.BTW.ID(text).value == text)
+    }
+
     @Test(arguments: ["NL123456789B01", "NL000099998B58"])
     func `numbers passing neither check are refused`(text: String) {
         #expect(throws: NL.BTW.ID.Error.invalidChecksum) {
