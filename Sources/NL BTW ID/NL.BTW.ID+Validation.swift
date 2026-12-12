@@ -2,19 +2,25 @@ internal import ISO_7064
 
 extension NL.BTW.ID {
     public init(_ text: some StringProtocol) throws(NL.BTW.ID.Error) {
-        let bytes = Array(text.utf8)
-        guard bytes.count == 14 else {
-            throw .invalidLength(bytes.count)
+        let bytes = text.utf8
+        let count = bytes.count
+        guard count == 14 else {
+            throw .invalidLength(count)
         }
         let digit = UInt8(ascii: "0")...UInt8(ascii: "9")
-        guard
-            bytes[0] == UInt8(ascii: "N"), bytes[1] == UInt8(ascii: "L"), bytes[11] == UInt8(ascii: "B"),
-            bytes[2...10].allSatisfy(digit.contains),
-            bytes[12...13].allSatisfy(digit.contains)
-        else {
-            throw .invalidFormat
+        for (offset, byte) in bytes.enumerated() {
+            let valid =
+                switch offset {
+                case 0: byte == UInt8(ascii: "N")
+                case 1: byte == UInt8(ascii: "L")
+                case 11: byte == UInt8(ascii: "B")
+                default: digit.contains(byte)
+                }
+            guard valid else {
+                throw .invalidFormat
+            }
         }
-        let fiscal = bytes[2...10].map { $0 - UInt8(ascii: "0") }
+        let fiscal = bytes.dropFirst(2).prefix(9).lazy.map { $0 - UInt8(ascii: "0") }
         guard fiscal.contains(where: { $0 != 0 }) else {
             throw .invalidChecksum
         }
