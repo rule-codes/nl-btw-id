@@ -6,7 +6,9 @@
     extension Allocations {
         @Test
         func `NL.BTW.ID.init(_:)`() {
-            Self.record("NL.BTW.ID.init(_:)", expected: 0) { Benchmark.consume(try? NL.BTW.ID("NL123456782B01")) }
+            Self.record("NL.BTW.ID.init(_:)", expected: 0) {
+                do { Benchmark.consume(try NL.BTW.ID("NL123456782B01")) } catch {}
+            }
         }
 
         @Test
