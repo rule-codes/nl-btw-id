@@ -20,7 +20,6 @@ Class: standard.
 
 ### NL_BTW_ID
 
-- `NL.BTW` (enum)
-- `NL.BTW.ID` (struct)
-- `NL.BTW.ID.Eleven` (enum)
-- `NL.BTW.ID.Error` (enum)
+- `NL.BTWID` (struct)
+- `NL.BTWID.Eleven` (enum)
+- `NL.BTWID.Error` (enum)

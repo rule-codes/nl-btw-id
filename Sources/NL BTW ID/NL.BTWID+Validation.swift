@@ -1,7 +1,7 @@
 internal import ISO_7064
 
-extension NL.BTW.ID {
-    public init(_ text: some StringProtocol) throws(NL.BTW.ID.Error) {
+extension NL.BTWID {
+    public init(_ text: some StringProtocol) throws(NL.BTWID.Error) {
         let bytes = text.utf8
         let count = bytes.count
         guard count == 14 else {
@@ -25,13 +25,13 @@ extension NL.BTW.ID {
             throw .invalidChecksum
         }
         let value = String(text)
-        guard NL.BTW.ID.Eleven.isSatisfied(by: fiscal) || ISO.`7064`.MOD_97_10.isValid(value) else {
+        guard NL.BTWID.Eleven.isSatisfied(by: fiscal) || ISO.`7064`.MOD_97_10.isValid(value) else {
             throw .invalidChecksum
         }
         self.value = value
     }
 }
 
-extension NL.BTW.ID: CustomStringConvertible {
+extension NL.BTWID: CustomStringConvertible {
     public var description: String { value }
 }

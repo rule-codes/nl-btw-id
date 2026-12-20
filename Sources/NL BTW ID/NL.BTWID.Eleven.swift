@@ -1,8 +1,8 @@
-extension NL.BTW.ID {
+extension NL.BTWID {
     @frozen public enum Eleven {}
 }
 
-extension NL.BTW.ID.Eleven {
+extension NL.BTWID.Eleven {
     @inlinable
     public static func isSatisfied(by digits: some Swift.Collection<UInt8>) -> Bool {
         guard digits.count >= 2, digits.allSatisfy({ $0 <= 9 }) else {
