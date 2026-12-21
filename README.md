@@ -4,6 +4,13 @@ Use this package when you take a Dutch VAT identification number (btw-identifica
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/nl-btw-id", branch: "main")`
+- `.product(name: "NL BTW ID", package: "nl-btw-id")`
+
 ## Products
 
 - `NL BTW ID` (library)
