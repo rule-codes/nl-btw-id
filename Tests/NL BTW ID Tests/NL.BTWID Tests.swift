@@ -34,6 +34,13 @@ extension `NL.BTWID Tests`.Test.Unit {
             try NL.BTWID(text)
         }
     }
+
+    @Test(arguments: ["NL000099998B57", "NL123456782B01"])
+    func `the description is the number itself, which reads back`(text: String) throws {
+        let value = try NL.BTWID(text)
+        #expect(String(describing: value) == text)
+        #expect(try NL.BTWID(String(describing: value)) == value)
+    }
 }
 
 extension `NL.BTWID Tests`.Test.`Edge Case` {
