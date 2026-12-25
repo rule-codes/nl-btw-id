@@ -15,14 +15,14 @@ let package = Package(
         .library(name: "NL BTW ID", targets: ["NL BTW ID"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/nl", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nl-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-7064", branch: "main"),
     ],
     targets: [
         .target(
             name: "NL BTW ID",
             dependencies: [
-                .product(name: "NL", package: "nl"),
+                .product(name: "NL", package: "nl-publications"),
                 .product(name: "ISO 7064", package: "iso-7064"),
             ]
         ),
