@@ -1,5 +1,5 @@
 extension NL.BTWID {
-    @frozen public enum Eleven {}
+    public enum Eleven {}
 }
 
 extension NL.BTWID.Eleven {
