@@ -8,12 +8,14 @@ extension NL.BTWID.Eleven {
         guard digits.count >= 2, digits.allSatisfy({ $0 <= 9 }) else {
             return false
         }
-        var weight = digits.count
-        var sum = 0
+        var last: UInt32 = 0
+        var running: UInt32 = 0
+        var weighted: UInt32 = 0
         for digit in digits {
-            sum += Int(digit) * (weight == 1 ? -1 : weight)
-            weight -= 1
+            last = UInt32(digit)
+            running = (running &+ last) % 11
+            weighted = (weighted &+ running) % 11
         }
-        return sum % 11 == 0
+        return weighted == 2 &* last % 11
     }
 }

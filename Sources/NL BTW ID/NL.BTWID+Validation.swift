@@ -7,20 +7,19 @@ extension NL.BTWID {
         guard count == 14 else {
             throw .invalidLength(count)
         }
-        let digit = UInt8(ascii: "0")...UInt8(ascii: "9")
         for (offset, byte) in bytes.enumerated() {
             let valid =
                 switch offset {
                 case 0: byte == UInt8(ascii: "N")
                 case 1: byte == UInt8(ascii: "L")
                 case 11: byte == UInt8(ascii: "B")
-                default: digit.contains(byte)
+                default: byte &- UInt8(ascii: "0") <= 9
                 }
             guard valid else {
                 throw .invalidFormat
             }
         }
-        let fiscal = bytes.dropFirst(2).prefix(9).lazy.map { $0 - UInt8(ascii: "0") }
+        let fiscal = bytes.dropFirst(2).prefix(9).lazy.map { $0 & 0x0F }
         guard fiscal.contains(where: { $0 != 0 }) else {
             throw .invalidChecksum
         }
