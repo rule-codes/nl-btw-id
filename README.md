@@ -1,10 +1,12 @@
 # nl-btw-id
 
+An independent implementation of NL BTW ID. Not affiliated with, endorsed by or certified by the Dutch government.
+
 Use this package when you take a Dutch VAT identification number (btw-identificatienummer) as text and need to know it is well-formed before you store or send it.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
